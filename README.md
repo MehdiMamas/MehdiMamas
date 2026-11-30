@@ -12,17 +12,17 @@ Pull requests on official SDKs and libraries other people already ship with. Pro
 
 ### Proton Drive CLI Sync — Pull requests
 
-Seven pull requests on [proton-drive-cli-sync](https://github.com/lafontaj/proton-drive-cli-sync), Proton Drive sync for Linux. Three are merged.
+Thirteen pull requests on [proton-drive-cli-sync](https://github.com/lafontaj/proton-drive-cli-sync), Proton Drive sync for Linux. Twelve are merged.
 
 **Python • pytest • systemd**
 
-- [Two-way sync](https://github.com/lafontaj/proton-drive-cli-sync/pull/16), opt-in per folder mapping, with conflict copies, a SQLite state database, a Qt window, and file-manager status (open)
+- [Two-way sync](https://github.com/lafontaj/proton-drive-cli-sync/pulls?q=is%3Apr+author%3AMehdiMamas+two-way), opt-in per folder mapping, landed in six merged parts ([#18](https://github.com/lafontaj/proton-drive-cli-sync/pull/18) to [#23](https://github.com/lafontaj/proton-drive-cli-sync/pull/23)): a SQLite sync database, the engine, follow-through of folder deletes, renames and moves, and an events trigger. The editor setting is [#25](https://github.com/lafontaj/proton-drive-cli-sync/pull/25) (open)
 - [Test harness](https://github.com/lafontaj/proton-drive-cli-sync/pull/4) stands in for the `proton-drive` CLI so the suite runs without a Proton account. Merged
 - [Exit 5](https://github.com/lafontaj/proton-drive-cli-sync/pull/8) when a finished pass still failed an upload, a listing, a trash, or a stall-skip. Merged
-- [Excluded names](https://github.com/lafontaj/proton-drive-cli-sync/pull/9) already on Drive stay unless the mapping says prune (open)
-- [Settings and the CLI](https://github.com/lafontaj/proton-drive-cli-sync/pull/10) are looked up under `~/.config` and on `PATH` (open)
+- [Excluded names](https://github.com/lafontaj/proton-drive-cli-sync/pull/9) already on Drive stay unless the mapping says prune. Merged
+- [Settings and the CLI](https://github.com/lafontaj/proton-drive-cli-sync/pull/10) are looked up under `~/.config` and on `PATH`. Merged
 - [Mount re-check](https://github.com/lafontaj/proton-drive-cli-sync/pull/11) before each folder's deletions. Merged
-- [Mass-deletion guard](https://github.com/lafontaj/proton-drive-cli-sync/pull/12) stays off unless it is turned on (open)
+- [Mass-deletion guard](https://github.com/lafontaj/proton-drive-cli-sync/pull/12) stays off unless it is turned on. Merged
 
 ### 🐹 Go MCP SDK — Pull requests
 
@@ -67,7 +67,7 @@ Windows app that hides chosen windows from screenshots, recordings, and capture 
 - Window rules re-apply as new windows appear. Quick launch starts an app already hidden
 - Tray, optional start with Windows, and installers for x64, x86, and arm64, each built and checked in CI before a release is published
 
-[View Project](https://github.com/MehdiMamas/HideMyWindows) · [Release v2.2.1](https://github.com/MehdiMamas/HideMyWindows/releases/tag/v2.2.1)
+[View Project](https://github.com/MehdiMamas/HideMyWindows) · [Release v2.3.4](https://github.com/MehdiMamas/HideMyWindows/releases/tag/v2.3.4)
 
 ### 🖱️ Cursor Stream Switcher
 
@@ -94,7 +94,7 @@ iCloud Passwords in Chrome on macOS and Windows, with an inline menu, a fill sho
 - SRP tested against the RFC 5054 vectors, with typecheck, build, and tests in CI before each release
 - Loaded unpacked. Apple's helper only accepts its extension id, so there is no Chrome Web Store listing
 
-[View Project](https://github.com/MehdiMamas/passbridge) · [Release](https://github.com/MehdiMamas/passbridge/releases/tag/v1.0.1)
+[View Project](https://github.com/MehdiMamas/passbridge) · [Release](https://github.com/MehdiMamas/passbridge/releases/tag/v1.4.33)
 
 Based on [ManiForoughi2/open-passwords](https://github.com/ManiForoughi2/open-passwords) (Apache-2.0). Apple protocol from [au2001/icloud-passwords-firefox](https://github.com/au2001/icloud-passwords-firefox) (Apache-2.0). Field lists from [bitwarden/clients](https://github.com/bitwarden/clients) (GPL-3.0). Not affiliated with Apple or Bitwarden.
 
@@ -232,7 +232,7 @@ Claude Code plugin that rebuilds a project from what it does and how it looks, t
 
 ### Proton Drive CLI Sync — Two-way sync, test harness, and safer deletes
 
-Contributions to [proton-drive-cli-sync](https://github.com/lafontaj/proton-drive-cli-sync). The harness, the exit code, and the mount re-check are merged. The rest are open.
+Contributions to [proton-drive-cli-sync](https://github.com/lafontaj/proton-drive-cli-sync). All are merged except the editor setting for two-way sync.
 
 **Python • pytest • systemd**
 
@@ -242,9 +242,9 @@ Contributions to [proton-drive-cli-sync](https://github.com/lafontaj/proton-driv
 - Settings move to `~/.config/proton-drive-sync/settings.json`. The CLI is resolved from `PROTON_DRIVE_CLI`, a settings path, a binary next to the scripts, then `PATH`
 - Before each folder's deletions the mount is checked again. A refusal stops later deletions in that mapping, and uploads continue
 - The mass-deletion guard is off unless configuration turns it on. Thresholds default to 20 items and half the folder
-- Two-way sync for a mapping that asks for it. Downloads go to a temporary file first, a file changed on both sides keeps your copy and saves Proton's as a conflict copy, and nothing is deleted outright. Adds an optional Qt window, file-manager status for Nautilus and Dolphin, a read-only `doctor.py` report, and an Arch package. 262 tests pass on Linux
+- Two-way sync for a mapping that asks for it, built in steps: a SQLite sync database, the engine, wiring into the sync run, folders deleted on either side, renames and moves, and an events trigger
 
-[Pull Request #4](https://github.com/lafontaj/proton-drive-cli-sync/pull/4) · [#8](https://github.com/lafontaj/proton-drive-cli-sync/pull/8) · [#11](https://github.com/lafontaj/proton-drive-cli-sync/pull/11) (merged) · [#9](https://github.com/lafontaj/proton-drive-cli-sync/pull/9) · [#10](https://github.com/lafontaj/proton-drive-cli-sync/pull/10) · [#12](https://github.com/lafontaj/proton-drive-cli-sync/pull/12) · [#16](https://github.com/lafontaj/proton-drive-cli-sync/pull/16) (open)
+[Pull Request #4](https://github.com/lafontaj/proton-drive-cli-sync/pull/4) · [#8](https://github.com/lafontaj/proton-drive-cli-sync/pull/8) · [#9](https://github.com/lafontaj/proton-drive-cli-sync/pull/9) · [#10](https://github.com/lafontaj/proton-drive-cli-sync/pull/10) · [#11](https://github.com/lafontaj/proton-drive-cli-sync/pull/11) · [#12](https://github.com/lafontaj/proton-drive-cli-sync/pull/12) · [#18](https://github.com/lafontaj/proton-drive-cli-sync/pull/18) · [#19](https://github.com/lafontaj/proton-drive-cli-sync/pull/19) · [#20](https://github.com/lafontaj/proton-drive-cli-sync/pull/20) · [#21](https://github.com/lafontaj/proton-drive-cli-sync/pull/21) · [#22](https://github.com/lafontaj/proton-drive-cli-sync/pull/22) · [#23](https://github.com/lafontaj/proton-drive-cli-sync/pull/23) (merged) · [#25](https://github.com/lafontaj/proton-drive-cli-sync/pull/25) (open)
 
 ### 🐹 Go MCP SDK — Tool execution field
 
